@@ -18,7 +18,7 @@ class ItemCombatTests(unittest.TestCase):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_catalog_unchanged_except_schema(self):
         self.assertEqual(a.SCHEMA,'openxcom-agent-control/66')
-        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109));self.valid(item())
+        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109));self.valid(item())
     def test_unavailable_and_partial_not_complete(self):
         self.valid(state(screen='ufopaedia_article'))
         for status in ('unavailable','complete','available',None,True):

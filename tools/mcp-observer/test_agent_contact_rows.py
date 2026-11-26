@@ -16,7 +16,7 @@ class ContactRowTests(unittest.TestCase):
     def invalid(self,obj):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_schema_and_actions_unchanged(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109));self.valid(contact())
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109));self.valid(contact())
         self.assertNotIn('center_ufo_contact',a.ACTIONS)
     def test_independent_nullable_tables_and_cells(self):
         for ordinary in (None,[],[[None,None]],[[None,'1,234']]):

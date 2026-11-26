@@ -671,7 +671,7 @@ class ValidationTests(unittest.TestCase):
             'save_in_progress': set(), 'load_in_progress': set(),
             'error_message': {'dismiss_error'},
         }
-        self.assertEqual(len(a.ACTIONS), 286); self.assertEqual(len(a.STATE_ACTIONS), 109)
+        self.assertEqual(len(a.ACTIONS), 292); self.assertEqual(len(a.STATE_ACTIONS), 109)
         for screen, actions in expected.items():
             self.assertEqual(a.STATE_ACTIONS[screen], actions)
             obj = state(screen=screen); a.validate_state(obj, CHALLENGE, EPOCH)
@@ -722,7 +722,7 @@ class ValidationTests(unittest.TestCase):
 
 class TypedValidationTests(unittest.TestCase):
     def test_exact_action_kind_catalog_not_peer_defined(self):
-        self.assertEqual(len(a.ACTIONS), 286)
+        self.assertEqual(len(a.ACTIONS), 292)
         self.assertEqual({k: v for k, v in a.ARGUMENT_KINDS.items() if v != 'none'}, {
             'move_cursor': 'cursor_position', 'select_difficulty': 'difficulty', 'set_ironman': 'boolean',
             'select_medikit_part':'visible_row','toggle_graph_series':'visible_row','scroll_graph_legend':'scroll_direction','click_visible_globe_target':'visible_row','choose_globe_target':'outfitting_row','replace_target_name':'text','replace_craft_name':'text','replace_soldier_name':'text','replace_existing_base_name':'text','replace_base_name': 'text', 'replace_new_save_name': 'text', 'load_saved_game': 'visible_row', 'place_base_site': 'point', 'choose_visible_craft_point': 'point',
@@ -1254,7 +1254,9 @@ class ListValidationTests(unittest.TestCase):
         expected = {
             'new_battle': {'start_battle', 'cancel_menu', 'open_new_battle_choice'},
             'new_battle_dropdown': {'choose_visible_row', 'scroll_visible_list', 'close_dropdown'},
-            'funding': {'scroll_visible_list', 'close_funding'}, 'geoscape': {'open_graphs','click_visible_globe_target','open_ufopaedia', 'open_interception', 'open_funding', 'open_bases', 'open_pause_menu', 'choose_geoscape_speed'},
+            'funding': {'scroll_visible_list', 'close_funding'}, 'geoscape': {'open_graphs','click_visible_globe_target','open_ufopaedia', 'open_interception', 'open_funding', 'open_bases', 'open_pause_menu', 'choose_geoscape_speed',
+                'rotate_globe_left', 'rotate_globe_right', 'rotate_globe_up', 'rotate_globe_down',
+                'zoom_globe_in', 'zoom_globe_out'},
         }
         for screen, actions in expected.items():
             self.assertEqual(a.STATE_ACTIONS[screen], actions)

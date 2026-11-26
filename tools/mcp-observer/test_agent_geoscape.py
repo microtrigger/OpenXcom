@@ -14,6 +14,10 @@ from test_agent_events import page, validate
 NEW_ACTIONS = ('choose_geoscape_speed','open_bases','select_base','open_base_info','close_base_info',
                'return_geoscape','open_base_stores','close_base_stores','open_base_transfers','close_base_transfers')
 NEW_STATES = ('basescape','base_info','base_stores','base_transfers')
+GLOBE_ACTIONS = (
+    'rotate_globe_left', 'rotate_globe_right', 'rotate_globe_up', 'rotate_globe_down',
+    'zoom_globe_in', 'zoom_globe_out',
+)
 
 
 def descriptors(obj, ids):
@@ -33,6 +37,11 @@ def descriptors(obj, ids):
 def geo():
     obj=state(screen='geoscape')
     obj['visible'].update(targets=[dict(row='r0',x=100,y=70,width=1,height=1)],speed='5 Secs',speeds=[dict(handle='s0',label='5 Secs',selected=True),dict(handle='s1',label='1 Min',selected=False)])
+    obj['visible'].update(
+        globe_controls=[dict(id=name, rect=dict(x=280 + i * 8, y=60, width=8, height=8))
+                        for i, name in enumerate(GLOBE_ACTIONS)],
+        globe_view=None,
+    )
     return descriptors(obj,sorted(a.STATE_ACTIONS['geoscape']))
 
 
@@ -61,11 +70,31 @@ class StrategyFixture(NativeFixture):
 class GeoscapeContractTests(unittest.TestCase):
     def test_exact_wire_catalog_and_argument_domains(self):
         self.assertEqual(a.SCHEMA,'openxcom-agent-control/66')
-        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS),len(a.definitions())),(286, 109, 7))
+        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS),len(a.definitions())),(292, 109, 7))
+        self.assertEqual(a.GLOBE_VIEW_ACTIONS, frozenset(GLOBE_ACTIONS))
         self.assertEqual(a.GEOSCAPE_SPEED_HANDLES,tuple(f's{i}' for i in range(6)))
         self.assertEqual(a.BASE_TARGET_HANDLES,tuple(f'b{i}' for i in range(8)))
         self.assertEqual({x:a.ARGUMENT_KINDS[x] for x in NEW_ACTIONS},dict.fromkeys(set(NEW_ACTIONS)-{'choose_geoscape_speed','select_base'},'none')|{'choose_geoscape_speed':'geoscape_speed','select_base':'base_target'})
         self.assertEqual((a.MAX_COMMANDS,a.MAX_REQUEST,a.MAX_TEXT_PACKET,a.MAX_PACKET,a.EVENT_CAPACITY),(256,512,32768,49152,256))
+
+    def test_globe_action_requires_matching_presented_control(self):
+        self.assertEqual(checked(geo())['state'], 'geoscape')
+        for action in GLOBE_ACTIONS:
+            with self.subTest(action=action):
+                obj = geo()
+                obj['visible']['globe_controls'] = [
+                    control for control in obj['visible']['globe_controls'] if control['id'] != action
+                ]
+                with self.assertRaises(Unavailable):
+                    checked(obj)
+
+    def test_globe_extension_cannot_be_partially_absent(self):
+        for field in ('globe_view', 'globe_controls'):
+            with self.subTest(field=field):
+                obj = geo()
+                del obj['visible'][field]
+                with self.assertRaises(Unavailable):
+                    checked(obj)
 
     def test_all_prior_wires_fail_closed(self):
         for version in range(1,17):

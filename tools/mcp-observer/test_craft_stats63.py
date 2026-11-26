@@ -11,7 +11,7 @@ class CraftStats63(unittest.TestCase):
  def invalid(self,q):
   with self.assertRaises(Unavailable):self.valid(q)
  def test_version_and_unchanged_actions(self):
-  self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual(len(a.ACTIONS),286);self.assertEqual(len(a.STATE_ACTIONS),109)
+  self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual(len(a.ACTIONS),292);self.assertEqual(len(a.STATE_ACTIONS),109)
  def test_exact_printed_lines_and_blank(self):
   for lines in (None,['MAXIMUM SPEED>\x012 400','', 'ACCELERATION>\x018'],[''],['a\rb']):self.valid(shown(lines))
  def test_types_no_partial_unknown_or_model_values(self):

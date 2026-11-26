@@ -12,7 +12,7 @@ class InventorySelectionTests(unittest.TestCase):
     def valid(self,obj):return a.validate_state(obj,obj['challenge'],obj['epoch'])
     def test_catalog_and_noarg_contract(self):
         self.assertEqual(a.SCHEMA,'openxcom-agent-control/66')
-        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109))
+        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109))
         for action in a.INVENTORY_SELECTION_LABELS:
             self.assertEqual(a.ARGUMENT_KINDS[action],'none')
             self.assertIn(action,a.STATE_ACTIONS['inventory'])

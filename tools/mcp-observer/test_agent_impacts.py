@@ -34,7 +34,7 @@ class ImpactValidationTests(unittest.TestCase):
         self.assertIn('read_player_bases separately reads current player-owned base data',description)
         self.assertIn('that read never grants a UI mutation capability',description)
         self.assertNotIn('No campaign save/load/overwrite',description)
-        self.assertEqual((len(a.ACTIONS), len(a.STATE_ACTIONS), len(a.definitions())), (286, 109, 7))
+        self.assertEqual((len(a.ACTIONS), len(a.STATE_ACTIONS), len(a.definitions())), (292, 109, 7))
         self.assertEqual((a.MAX_COMMANDS, a.EVENT_CAPACITY, a.MAX_EVENTS), (256, 256, 16))
         self.assertEqual((a.MAX_REQUEST, a.MAX_TEXT_PACKET, a.MAX_PACKET), (512, 32768, 49152))
         events = [presentation(1), message(seq=2), audio(3),

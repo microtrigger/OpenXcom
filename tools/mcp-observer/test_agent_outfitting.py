@@ -75,7 +75,7 @@ class OutfittingContractTests(unittest.TestCase):
 
     def test_closed_wire_catalog_and_four_tools(self):
         self.assertEqual(a.SCHEMA, 'openxcom-agent-control/66')
-        self.assertEqual((len(a.ACTIONS), len(a.STATE_ACTIONS), len(a.definitions())), (286, 109, 7))
+        self.assertEqual((len(a.ACTIONS), len(a.STATE_ACTIONS), len(a.definitions())), (292, 109, 7))
         self.assertEqual(set(a.OUTFITTING_FIELDS), set(STATES) | {'memorial_soldier_info'})
         self.assertEqual(a.OUTFITTING_LISTS, ROWS)
         self.assertEqual(len(NEW_ACTIONS), 23)

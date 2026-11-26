@@ -14,7 +14,7 @@ class ArticleStatsTests(unittest.TestCase):
     def invalid(self,obj):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_schema_catalog(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109));self.valid(stats_state())
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109));self.valid(stats_state())
     def test_two_nullable_cells_and_native_separators(self):
         obj=stats_state();obj['visible']['article_stats']['rows']=[[None,'70'],['',None],['',''],[None,None]];self.valid(obj)
     def test_shape_and_budget(self):

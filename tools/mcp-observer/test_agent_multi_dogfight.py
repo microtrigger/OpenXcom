@@ -31,7 +31,7 @@ class MultiDogfightTests(unittest.TestCase):
     def invalid(self,obj):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_catalog_and_one_to_four(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109))
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109))
         for n in (1,2,3,4):self.valid(multi(n))
         for n in (0,5):self.invalid(multi(n))
     def test_handles_unique_canonical_local(self):

@@ -12,7 +12,7 @@ class CraftAmmoTextTests(unittest.TestCase):
     def invalid(self,obj):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_schema_shape_actions_unchanged(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109))
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109))
         obj=state(screen='craft_info');self.valid(obj);self.assertEqual(set(obj['visible']['weapons'][0]),{'name','ammo'})
     def test_exact_three_line_caption_preserved(self):
         for caption in ('AMMO> 0\nMAX> 200\n(4 hours)','AMMO> 0\nMAX> 200\n(4 heures)','AMMO> \x010\nMAX> \x01200\n(4 hours)'):

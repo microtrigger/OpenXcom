@@ -13,7 +13,7 @@ class ScannerTests(unittest.TestCase):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_current_closed_catalog(self):
         self.assertEqual(a.SCHEMA,'openxcom-agent-control/66')
-        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109))
+        self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109))
         self.assertEqual(a.STATE_ACTIONS['scanner'],{'close_scanner'})
         self.assertEqual(a.ARGUMENT_KINDS['close_scanner'],'none')
         self.valid(state(screen='scanner'))

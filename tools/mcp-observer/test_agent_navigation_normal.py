@@ -19,7 +19,7 @@ class NormalNavigationTests(unittest.TestCase):
     def invalid(self,obj):
         with self.assertRaises(Unavailable):self.valid(obj)
     def test_schema_no_new_actions(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109));self.valid(normal())
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109));self.valid(normal())
     def test_each_button_independent_visibility(self):
         ids=a.INTERCEPTION_BUTTON_ACTIONS['geoscape_craft_navigation']
         for action in ('return_craft_to_base','patrol_craft_current_position'):

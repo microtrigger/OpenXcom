@@ -10,7 +10,7 @@ from test_agent_events import page, validate
 class SellCellTests(unittest.TestCase):
     def valid(self,obj):return a.validate_state(obj,obj['challenge'],obj['epoch'])
     def test_current_schema_unchanged(self):
-        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(286,109))
+        self.assertEqual(a.SCHEMA,'openxcom-agent-control/66');self.assertEqual((len(a.ACTIONS),len(a.STATE_ACTIONS)),(292,109))
     def test_name_value_independent_unknown_and_shown(self):
         for name in (None,'Rifle Clip','Aquanaut'):
             for value in (None,'$1,234','$0'):

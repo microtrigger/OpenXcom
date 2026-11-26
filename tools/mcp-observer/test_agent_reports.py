@@ -20,7 +20,7 @@ def message(text='Jane\nis under alien control', report='alien_control', seq=1):
 class DisplayedReportValidationTests(unittest.TestCase):
     def test_exact_compiled_protocol_actions_states_and_tool_count(self):
         self.assertEqual(a.SCHEMA, 'openxcom-agent-control/66')
-        self.assertEqual(len(a.ACTIONS), 286)
+        self.assertEqual(len(a.ACTIONS), 292)
         self.assertEqual(len(a.STATE_ACTIONS), 109)
         self.assertEqual(len(a.definitions()), 7)
         # Exact native/adapter action parity, not counts inferred from adapters.

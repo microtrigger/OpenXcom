@@ -16,7 +16,7 @@ class CraftInventoryTests(unittest.TestCase):
 
     def test_closed_catalog_and_no_arguments(self):
         self.assertEqual(a.SCHEMA, 'openxcom-agent-control/66')
-        self.assertEqual(len(a.ACTIONS), 286)
+        self.assertEqual(len(a.ACTIONS), 292)
         self.assertEqual([s for s, ids in a.STATE_ACTIONS.items() if ACTION in ids], ['craft_equipment'])
         self.assertEqual(a.ARGUMENT_KINDS[ACTION], 'none')
         obj = state(screen='craft_equipment')
