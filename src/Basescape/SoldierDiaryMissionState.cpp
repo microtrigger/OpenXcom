@@ -62,7 +62,7 @@ SoldierDiaryMissionState::SoldierDiaryMissionState(Soldier *soldier, int rowEntr
 	_txtKills = new Text(120, 9, 169, 68);
 	_txtLocation = new Text(180, 9, 29, 76);
 	_txtRace = new Text(120, 9, 169, 76);
-	_txtDaylight = new Text(120, 9, 169, 84);
+	_txtDaylight = new Text(120, 9, 169, 85);
 	_txtDaysWounded = new Text(180, 9, 29, 84);
 	_txtNoRecord = new Text(240, 9, 29, 100);
 	_lstKills = new TextList(270, 32, 20, 100);
