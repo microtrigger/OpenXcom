@@ -56,7 +56,7 @@ MonthlyCostsState::MonthlyCostsState(Base *base) : _base(base)
 	_txtTitle = new Text(310, 17, 5, 12);
 	_txtCost = new Text(80, 9, 115, 32);
 	_txtQuantity = new Text(55, 9, 195, 32);
-	_txtTotal = new Text(60, 9, 249, 32);
+	_txtTotal = new Text(60, 9, 250, 32);
 	_txtRental = new Text(150, 9, 10, 40);
 	_txtSalaries = new Text(150, 9, 10, 80);
 	_txtIncome = new Text(150, 9, 10, 146);
