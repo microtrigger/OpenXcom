@@ -111,6 +111,8 @@ private:
 	Uint8 _color, _color2;
 	std::map<int, TextHAlign> _align;
 	bool _dot, _selectable, _condensed, _contrast, _wrap, _flooding, _fullRowsOnly;
+	bool _nonOverlappingRows = false;
+	int rowSpacing() const;
 	Surface *_bg, *_selector;
 	ArrowButton *_up, *_down;
 	ScrollBar *_scrollbar;
@@ -404,6 +406,8 @@ public:
 	void setHeight(int height);
 	/// Count only fully fitting font rows when calculating the scroll boundary.
 	void setFullRowsOnly(bool fullRowsOnly);
+	/// Before adding rows, opt in to full rows and nonnegative vertical spacing.
+	void useNonOverlappingRows();
 	/// Sets the text color of the text list.
 	void setColor(Uint8 color);
 	/// Gets the text color of the text list.

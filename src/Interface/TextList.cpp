@@ -327,7 +327,7 @@ void TextList::addRow(int cols, ...)
 	int rowX = 0, rowY = 0, rows = 1, rowHeight = 0;
 	if (!_texts.empty())
 	{
-		rowY = _texts.back().front()->getY() + _texts.back().front()->getHeight() + _font->getSpacing();
+		rowY = _texts.back().front()->getY() + _texts.back().front()->getHeight() + rowSpacing();
 	}
 
 	for (int i = 0; i < ncols; ++i)
@@ -542,7 +542,7 @@ void TextList::initText(Font *big, Font *small, Language *lang)
 	_lang = lang;
 
 	delete _selector;
-	_selector = new Surface(getWidth(), _font->getHeight() + _font->getSpacing(), getX(), getY());
+	_selector = new Surface(getWidth(), _font->getHeight() + rowSpacing(), getX(), getY());
 	_selector->setPalette(getPalette());
 	_selector->setVisible(false);
 
@@ -564,6 +564,20 @@ void TextList::setHeight(int height)
 	int h = std::max(_down->getY() - _up->getY() - _up->getHeight(), 1);
 	_scrollbar->setHeight(h);
 	updateVisible();
+}
+
+int TextList::rowSpacing() const
+{
+	const int spacing = _font->getSpacing();
+	return _nonOverlappingRows ? std::max(0, spacing) : spacing;
+}
+
+void TextList::useNonOverlappingRows()
+{
+	// Existing row surfaces already encode the previous pitch.
+	if (!_texts.empty() || _nonOverlappingRows) return;
+	_nonOverlappingRows = true;
+	setFullRowsOnly(true);
 }
 
 /**
@@ -720,7 +734,7 @@ void TextList::setBig()
 	_font = _big;
 
 	delete _selector;
-	_selector = new Surface(getWidth(), _font->getHeight() + _font->getSpacing(), getX(), getY());
+	_selector = new Surface(getWidth(), _font->getHeight() + rowSpacing(), getX(), getY());
 	_selector->setPalette(getPalette());
 	_selector->setVisible(false);
 
@@ -738,7 +752,7 @@ void TextList::setSmall()
 	_font = _small;
 
 	delete _selector;
-	_selector = new Surface(getWidth(), _font->getHeight() + _font->getSpacing(), getX(), getY());
+	_selector = new Surface(getWidth(), _font->getHeight() + rowSpacing(), getX(), getY());
 	_selector->setPalette(getPalette());
 	_selector->setVisible(false);
 
@@ -1006,7 +1020,7 @@ void TextList::updateVisible()
 	_visibleRows = 0;
 	if (_fullRowsOnly)
 	{
-		const int step = _font->getHeight() + _font->getSpacing();
+		const int step = _font->getHeight() + rowSpacing();
 		const int lastTop = getHeight() - _font->getHeight();
 		if (step > 0 && lastTop >= 0)
 			_visibleRows = static_cast<size_t>(lastTop / step) + 1;
@@ -1014,7 +1028,7 @@ void TextList::updateVisible()
 	}
 	else
 	{
-		for (int y = 0; y < getHeight(); y += _font->getHeight() + _font->getSpacing())
+		for (int y = 0; y < getHeight(); y += _font->getHeight() + rowSpacing())
 		{
 			_visibleRows++;
 		}
@@ -1090,7 +1104,7 @@ void TextList::draw()
 		// so that the correct row appears at the top
 		for (int row = _scroll; row > 0 && _rows[row] == _rows[row - 1]; --row)
 		{
-			y -= _font->getHeight() + _font->getSpacing();
+			y -= _font->getHeight() + rowSpacing();
 		}
 		for (size_t i = _rows[_scroll]; i < _texts.size() && i < _rows[_scroll] + _visibleRows; ++i)
 		{
@@ -1115,11 +1129,11 @@ void TextList::draw()
 #endif
 			if (!_texts[i].empty())
 			{
-				y += _texts[i].front()->getHeight() + _font->getSpacing();
+				y += _texts[i].front()->getHeight() + rowSpacing();
 			}
 			else
 			{
-				y += _font->getHeight() + _font->getSpacing();
+				y += _font->getHeight() + rowSpacing();
 			}
 		}
 	}
@@ -1245,7 +1259,7 @@ void TextList::blit(Surface *surface)
 			int y = getY();
 			for (int row = _scroll; row > 0 && _rows[row] == _rows[row - 1]; --row)
 			{
-				y -= _font->getHeight() + _font->getSpacing();
+				y -= _font->getHeight() + rowSpacing();
 			}
 			int maxY = getY() + getHeight();
 			for (size_t i = _rows[_scroll]; i < _texts.size() && i < _rows[_scroll] + _visibleRows && y < maxY; ++i)
@@ -1269,11 +1283,11 @@ void TextList::blit(Surface *surface)
 
 				if (!_texts[i].empty())
 				{
-					y += _texts[i].front()->getHeight() + _font->getSpacing();
+					y += _texts[i].front()->getHeight() + rowSpacing();
 				}
 				else
 				{
-					y += _font->getHeight() + _font->getSpacing();
+					y += _font->getHeight() + rowSpacing();
 				}
 			}
 		}
@@ -1593,7 +1607,7 @@ void TextList::selectPhysicalRow(size_t row)
 	{
 		Text *selText = _texts[_rows[_selRow]].front();
 		int y = getY() + selText->getY();
-		int actualHeight = selText->getHeight() + _font->getSpacing(); //current line height
+		int actualHeight = selText->getHeight() + rowSpacing(); //current line height
 		if (y < getY() || y + actualHeight > getY() + getHeight())
 		{
 			actualHeight /= 2;
@@ -1638,7 +1652,7 @@ void TextList::mouseOver(Action *action, State *state)
 {
 	if (_selectable)
 	{
-		int rowHeight = _font->getHeight() + _font->getSpacing();
+		int rowHeight = _font->getHeight() + rowSpacing();
 		selectPhysicalRow(std::max(0, (int)(_scroll + (int)floor(action->getRelativeYMouse() / (rowHeight * action->getYScale())))));
 	}
 
@@ -2198,7 +2212,7 @@ void TextList::agentCaptureRow(size_t logicalIndex, int y)
 		}
 		prior.regions.swap(surviving);
 	}
-	const int lineHeight = _font->getHeight() + _font->getSpacing();
+	const int lineHeight = _font->getHeight() + rowSpacing();
 	if (!_comboBox && _selectable && _bg && _selector && !_dot && _columns.size() == 1 &&
 		_texts[logicalIndex].size() == 1 && _texts[logicalIndex][0]->getNumLines() == 1 &&
 		lineHeight > 0 && y >= 0 && y + lineHeight <= getHeight() &&

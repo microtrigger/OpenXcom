@@ -44,12 +44,12 @@ FundingState::FundingState()
 
 	// Create objects
 	_window = new Window(this, 320, 200, 0, 0, POPUP_BOTH);
-	_btnOk = new TextButton(50, 12, 135, 180);
-	_txtTitle = new Text(320, 17, 0, 8);
-	_txtCountry = new Text(100, 9, 32, 30);
-	_txtFunding = new Text(100, 9, 140, 30);
-	_txtChange = new Text(72, 9, 240, 30);
-	_lstCountries = new TextList(260, 136, 32, 40);
+	_btnOk = new TextButton(50, 12, 135, 187);
+	_txtTitle = new Text(320, 17, 0, 5);
+	_txtCountry = new Text(100, 9, 32, 23);
+	_txtFunding = new Text(100, 9, 140, 23);
+	_txtChange = new Text(72, 9, 240, 23);
+	_lstCountries = new TextList(260, 153, 32, 33);
 
 	// Set palette
 	setInterface("fundingWindow");
@@ -85,6 +85,7 @@ FundingState::FundingState()
 
 	_lstCountries->setColumns(3, 108, 100, 52);
 	_lstCountries->setDot(true);
+	_lstCountries->useNonOverlappingRows();
 	for (std::vector<Country*>::iterator i = _game->getSavedGame()->getCountries()->begin(); i != _game->getSavedGame()->getCountries()->end(); ++i)
 	{
 		std::ostringstream ss, ss2;
