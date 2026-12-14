@@ -76,6 +76,7 @@ CraftEquipmentState::CraftEquipmentState(Base *base, size_t craft) : _sel(0), _c
 	_txtUsed = new Text(110, 9, 130, 24);
 	_txtCrew = new Text(71, 9, 244, 24);
 	_lstEquipment = new TextList(288, 128, 8, 40);
+	_lstEquipment->setFullRowsOnly(true);
 
 	// Set palette
 	setInterface("craftEquipment");
