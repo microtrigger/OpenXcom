@@ -47,7 +47,7 @@ TransfersState::TransfersState(Base *base) : _base(base)
 	_txtTitle = new Text(278, 17, 21, 18);
 	_txtItem = new Text(114, 9, 16, 34);
 	_txtQuantity = new Text(54, 9, 152, 34);
-	_txtArrivalTime = new Text(112, 9, 212, 34);
+	_txtArrivalTime = new Text(108, 9, 212, 34);
 	_lstTransfers = new TextList(273, 112, 14, 50);
 
 	// Set palette

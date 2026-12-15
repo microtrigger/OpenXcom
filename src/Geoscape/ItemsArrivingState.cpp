@@ -61,7 +61,7 @@ ItemsArrivingState::ItemsArrivingState(GeoscapeState *state) : _state(state), _b
 	_txtTitle = new Text(310, 17, 5, 18);
 	_txtItem = new Text(114, 9, 16, 34);
 	_txtQuantity = new Text(54, 9, 152, 34);
-	_txtDestination = new Text(112, 9, 212, 34);
+	_txtDestination = new Text(108, 9, 212, 34);
 	_lstTransfers = new TextList(271, 112, 14, 50);
 
 	// Set palette
