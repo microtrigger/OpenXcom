@@ -85,6 +85,8 @@ TransfersState::TransfersState(Base *base) : _base(base)
 	_lstTransfers->setSelectable(true);
 	_lstTransfers->setBackground(_window);
 	_lstTransfers->setMargin(2);
+	// Keep adjacent stock glyphs from overwriting each other in this list.
+	_lstTransfers->useNonOverlappingRows();
 
 	for (std::vector<Transfer*>::iterator i = _base->getTransfers()->begin(); i != _base->getTransfers()->end(); ++i)
 	{
