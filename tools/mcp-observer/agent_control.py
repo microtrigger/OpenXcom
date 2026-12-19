@@ -2207,7 +2207,13 @@ def _validate_semantic_state(obj, challenge, epoch, *, post_action=False):
         mapping = OUTFITTING_BUTTON_ACTIONS[obj['state']]
         # A state/receipt carries the complete admitted catalog. Retained V
         # presentation validates visible only and does not mint this authority.
-        for action, button in mapping.items(): require((action in seen) == (button in buttons))
+        for action, button in mapping.items():
+            if obj['state'] == 'soldier_info' and action == 'open_soldier_armor':
+                # A soldier on an away craft still has a painted armor caption.
+                # It grants no authority unless the native Player offers the action.
+                require(action not in seen or button in buttons)
+            else:
+                require((action in seen) == (button in buttons))
         for descriptor in obj['actions']:
             action = descriptor['id']; strategy_text(descriptor['label'])
             expected = ('Scroll visible list' if action == 'scroll_visible_list' else

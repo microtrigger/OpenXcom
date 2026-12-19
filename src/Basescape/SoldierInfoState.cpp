@@ -596,13 +596,19 @@ void SoldierInfoState::btnNextClick(Action *)
 	init();
 }
 
+static bool canOpenSoldierArmor(Soldier *soldier)
+{
+    const Craft *craft = soldier->getCraft();
+    return !craft || craft->getStatus() != "STR_OUT";
+}
+
 /**
  * Shows the Select Armor window.
  * @param action Pointer to an action.
  */
 void SoldierInfoState::btnArmorClick(Action *)
 {
-	if (!_soldier->getCraft() || (_soldier->getCraft() && _soldier->getCraft()->getStatus() != "STR_OUT"))
+	if (canOpenSoldierArmor(_soldier))
 	{
 		_game->pushState(new SoldierArmorState(_base, _soldierId));
 	}
@@ -721,7 +727,14 @@ bool SoldierInfoState::agentUiState(Observer::AgentUiState &out) const
     {
     view.button(_btnPrev,"previous","previous_personnel");
     view.button(_btnNext,"next","next_personnel");
-    if(_base)view.button(_btnArmor,"armor","open_soldier_armor");
+    if (_base)
+    {
+        const auto beforeArmor = out.actions.size();
+        view.button(_btnArmor,"armor","open_soldier_armor");
+        // Keep the painted label, but do not offer an action the native handler will refuse.
+        if (out.actions.size() > beforeArmor && !canOpenSoldierArmor(_soldier))
+            out.actions.pop_back();
+    }
     view.button(_btnDiary,"diary","open_soldier_diary");
     view.button(_btnOk,"close","close_soldier_info");
     }
